@@ -7,6 +7,7 @@ use App\Models\Page;
 use Filament\Tables;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
+use App\Filament\Blocks\Header;
 use Filament\Resources\Resource;
 use App\Filament\Blocks\Description;
 use App\Filament\Resources\PageResource\Pages;
@@ -35,6 +36,7 @@ class PageResource extends Resource
                 ->blocks([
                     // Register your blocks here after running artisan make-block
                     Description::class,
+                    Header::class,
                 ])
                 ->reorderable()
                 ->renderWithThumbnails(),
