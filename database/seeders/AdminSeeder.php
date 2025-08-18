@@ -1,0 +1,27 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use App\Models\User;
+
+class AdminSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        //
+        User::firstOrCreate(
+            ['email' => 'preciousmnn@gmail.com'], // Search criteria
+            [                              // Create attributes if not found
+                'name' => 'Super Admin',
+                'password' => bcrypt('12345678'),
+                'local_authority_id' => 1,
+                'email_verified_at' => now(), // Important for security
+            ]
+        )->assignRole('super_admin');
+    }
+}

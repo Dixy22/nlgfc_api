@@ -1,0 +1,140 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use Filament\Forms;
+use App\Models\User;
+use Filament\Tables;
+use Filament\Forms\Get;
+use Filament\Forms\Form;
+use Filament\Tables\Table;
+use App\Enums\AccountStatusEnum;
+use Filament\Resources\Resource;
+use Illuminate\Support\Facades\Hash;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Tabs\Tab;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Validation\Rules\Password;
+use App\Filament\Resources\UserResource\Pages;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\UserResource\RelationManagers;
+
+class UserResource extends Resource
+{
+    protected static ?string $model = User::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-users';
+
+    protected static ?string $navigationGroup = 'User Roles';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                //
+                Section::make('User Details')->schema([
+                    Forms\Components\TextInput::make('name')
+                        ->required()
+                        ->maxLength(255)
+                        ->minLength(2)
+                        ->label('FullName')
+                        ->placeholder('e.g: John Doe'),
+                    Forms\Components\TextInput::make('email')
+                        ->required()
+                        ->email()
+                        ->unique(ignoreRecord: true)
+                        ->placeholder('e.g: 0S2k6@example.com')
+                        ->label('Email Address'),
+                ])->columns(2),
+                Section::make('Other Details')->schema([
+                    Forms\Components\Select::make('roles')
+                        ->relationship('roles', 'name')
+                        ->required()
+                        ->placeholder('Select Role...')
+                        ->preload()
+                        ->searchable(),
+                    Forms\Components\Select::make('local_authority_id')
+                        ->relationship('localAuthority', 'name')
+                        ->required()
+                        ->placeholder('Select Local Authority...')
+                        ->preload()
+                        ->searchable(),
+                ])->columns(2),
+                Section::make('Security Details')
+                    ->schema([
+                        Forms\Components\TextInput::make('password')
+                            ->password()
+                            ->required()
+                            ->rule(Password::default())
+                            ->minLength(8)  // Explicit minimum length
+                            ->maxLength(32) // More secure maximum length
+                            ->autocomplete('new-password')
+                            ->dehydrated(fn($state): bool => filled($state))
+                            ->dehydrateStateUsing(fn($state): string => Hash::make($state))
+                            ->live(debounce: 500) // Add debounce for better performance
+                            ->confirmed() // Better than manual same() check
+                            ->label('Password'),
+
+                        Forms\Components\TextInput::make('password_confirmation')
+                            ->password()
+                            ->required()
+                            ->minLength(8)
+                            ->maxLength(32)
+                            ->autocomplete('new-password')
+                            ->label('Confirm Password'),
+                    ])
+                    ->columns(2)
+
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                //
+                Tables\Columns\TextColumn::make('name')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('email')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('roles.name')
+                    ->label('Role')
+                    ->sortable()
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('localAuthority.name')
+                    ->label('Local Authority')
+                    ->sortable()
+                    ->searchable(),
+            ])
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+                Tables\Actions\ViewAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListUsers::route('/'),
+            'create' => Pages\CreateUser::route('/create'),
+            'edit' => Pages\EditUser::route('/{record}/edit'),
+        ];
+    }
+}
