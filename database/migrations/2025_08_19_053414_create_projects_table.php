@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
-
+            $table->string('category')->nullable();
+            $table->string('subcategory')->nullable();
+            $table->string('name');
+            $table->string('logo')->nullable();
+            $table->text('description')->nullable();
+            $table->foreignId('page_id')->nullable()->constrained()->nullOnDelete();
+            $table->text('components')->nullable();
+            $table->string('bg_image')->nullable();
             $table->timestamps();
         });
     }

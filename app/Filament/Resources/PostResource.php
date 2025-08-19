@@ -83,9 +83,7 @@ class PostResource extends Resource
                 Tables\Columns\TextColumn::make('category.name')
                     ->searchable()
                     ->sortable(),
-                // Tables\Columns\ImageColumn::make('image'),
-                Tables\Columns\ImageColumn::make('image')
-                    ->disk('public'), // Explicitly set the disk
+                Tables\Columns\ImageColumn::make('image'),
                 Tables\Columns\TextColumn::make('user.name')
                     ->searchable()
                     ->sortable(),
