@@ -1,0 +1,8 @@
+required packeges to install
+
+1. composer require guava/filament-icon-picker
+
+In .env file add
+
+CACHE_STORE=file
+CACHE_DRIVER=file

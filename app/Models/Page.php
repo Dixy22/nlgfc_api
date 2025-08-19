@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Redberry\PageBuilderPlugin\Traits\HasPageBuilder;
+use Redberry\PageBuilderPlugin\Models\PageBuilderBlock;
+
+class Page extends Model
+{
+    use HasPageBuilder;
+
+    protected $fillable = ['title', 'slug']; // whatever you need
+
+     protected $casts = [
+        'blocks' => 'array', //  $page->blocks returns an array
+    ];
+
+      public function blocks(): MorphMany
+    {
+        return $this->morphMany(PageBuilderBlock::class, 'page_builder_blockable');
+    }
+}
