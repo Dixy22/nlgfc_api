@@ -7,9 +7,7 @@ use App\Models\Page;
 use Filament\Tables;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
-use App\Filament\Blocks\Header;
 use Filament\Resources\Resource;
-use App\Filament\Blocks\Description;
 use App\Filament\Resources\PageResource\Pages;
 use Redberry\PageBuilderPlugin\Components\Forms\PageBuilder;
 
@@ -35,11 +33,21 @@ class PageResource extends Resource
             PageBuilder::make('website_content')
                 ->blocks([
                     // Register your blocks here after running artisan make-block
-                    Description::class,
-                    Header::class,
+
+                    \App\Filament\Blocks\BadgeRowBlock::class,
+                    \App\Filament\Blocks\BulletListBlock::class,
+                    \App\Filament\Blocks\CardGridBlock::class,
+                    \App\Filament\Blocks\ValuesGridBlock::class,
+                    \App\Filament\Blocks\RichTextBlock::class,
+                    \App\Filament\Blocks\FunctionGroupBlock::class,
+                    \App\Filament\Blocks\IconHeadingBlock::class,
+                    \App\Filament\Blocks\ImageZoomableBlock::class,
+
+                    // Add more blocks as needed
+
                 ])
                 ->reorderable()
-                ->renderWithThumbnails(),
+                ->required(),
         ]);
     }
 
