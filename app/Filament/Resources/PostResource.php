@@ -64,12 +64,10 @@ class PostResource extends Resource
                         ->directory('posts')
                         ->label('Featured Image')
                         ->required()
-                        ->image()
-                ])->columns(2),
-                Section::make('Other Details')->schema([
+                        ->image(),
                     Forms\Components\Hidden::make('local_authority_id')
                         ->default(fn() => Auth::user()->local_authority_id),
-                ])->columns(1),
+                ])->columns(2),
 
             ]);
     }
@@ -85,6 +83,9 @@ class PostResource extends Resource
                 Tables\Columns\TextColumn::make('category.name')
                     ->searchable()
                     ->sortable(),
+                // Tables\Columns\ImageColumn::make('image'),
+                Tables\Columns\ImageColumn::make('image')
+                    ->disk('public'), // Explicitly set the disk
                 Tables\Columns\TextColumn::make('user.name')
                     ->searchable()
                     ->sortable(),
