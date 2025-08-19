@@ -22,6 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'is_active',
+        'is_nlgfc',
         'local_authority_id',
     ];
 
@@ -51,5 +53,25 @@ class User extends Authenticatable
     public function localAuthority()
     {
         return $this->belongsTo(LocalAuthority::class);
+    }
+
+    // app/Models/User.php
+    protected static function booted()
+    {
+        static::saving(function (User $user) {
+            if ($user->is_nlgfc) {
+                $user->local_authority_id = null;
+            }
+        });
+    }
+
+    public function scopeNlgfc($query)
+    {
+        return $query->where('is_nlgfc', true);
+    }
+
+    public function scopeLocalAuthorities($query)
+    {
+        return $query->where('is_nlgfc', false);
     }
 }

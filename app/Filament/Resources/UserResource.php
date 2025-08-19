@@ -37,7 +37,7 @@ class UserResource extends Resource
                         ->required()
                         ->maxLength(255)
                         ->minLength(2)
-                        ->label('FullName')
+                        ->label('Full Name')
                         ->placeholder('e.g: John Doe'),
                     Forms\Components\TextInput::make('email')
                         ->required()
@@ -53,13 +53,19 @@ class UserResource extends Resource
                         ->placeholder('Select Role...')
                         ->preload()
                         ->searchable(),
+                    Forms\Components\Toggle::make('is_nlgfc')
+                        ->label('NLGFC Staff Member?')
+                        ->live()
+                        ->required(),
                     Forms\Components\Select::make('local_authority_id')
                         ->relationship('localAuthority', 'name')
-                        ->required()
+                        ->label('Local Authority')
                         ->placeholder('Select Local Authority...')
                         ->preload()
-                        ->searchable(),
-                ])->columns(2),
+                        ->searchable()
+                        ->hidden(fn(Get $get): bool => $get('is_nlgfc'))
+                        ->required(fn(Get $get): bool => !$get('is_nlgfc'))
+                ])->columns(3),
                 Section::make('Security Details')
                     ->schema([
                         Forms\Components\TextInput::make('password')
@@ -103,10 +109,19 @@ class UserResource extends Resource
                     ->label('Role')
                     ->sortable()
                     ->searchable(),
+                Tables\Columns\IconColumn::make('is_nlgfc')
+                    ->label('NLGFC')
+                    ->boolean(),
                 Tables\Columns\TextColumn::make('localAuthority.name')
-                    ->label('Local Authority')
+                    ->label('Institution')
+                    ->placeholder('NLGFC')
                     ->sortable()
                     ->searchable(),
+                Tables\Columns\ToggleColumn::make('is_active')
+                    ->label('Status')
+                    ->onColor('success') // Green when "on"
+                    ->offColor('danger') // Red when "off"
+                    ->onIcon('heroicon-o-check'),
             ])
             ->filters([
                 //
