@@ -15,7 +15,7 @@ class AdminSeeder extends Seeder
     {
         //
         User::firstOrCreate(
-            ['email' => 'preciousmnn@gmail.com'], // Search criteria
+            ['email' => 'aggie.majawa@gmail.com'], // Search criteria
             [                              // Create attributes if not found
                 'name' => 'Super Admin',
                 'password' => bcrypt('12345678'),
