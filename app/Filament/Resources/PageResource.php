@@ -42,6 +42,8 @@ class PageResource extends Resource
                     \App\Filament\Blocks\FunctionGroupBlock::class,
                     \App\Filament\Blocks\IconHeadingBlock::class,
                     \App\Filament\Blocks\ImageZoomableBlock::class,
+                    \App\Filament\Blocks\ProjectContentBlock::class,
+                    \App\Filament\Blocks\FeaturesGridBlock::class,
 
                     // Add more blocks as needed
 
