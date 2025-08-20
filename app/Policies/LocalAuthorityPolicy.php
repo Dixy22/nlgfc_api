@@ -9,61 +9,48 @@ use Illuminate\Auth\Access\HandlesAuthorization;
 
 class LocalAuthorityPolicy
 {
-    /**
-     * Determine whether the user can view any models.
-     */
     use HandlesAuthorization;
+
+    public function before($user, $ability)
+    {
+        if ($user->hasRole('super_admin')) {
+            return true;
+        }
+    }
+
     public function viewAny(User $user): bool
     {
         return $user->can('view_any_local_authority');
     }
 
-    /**
-     * Determine whether the user can view the model.
-     */
     public function view(User $user, LocalAuthority $localAuthority): bool
     {
         return $user->can('view_local_authority');
     }
 
-    /**
-     * Determine whether the user can create models.
-     */
     public function create(User $user): bool
     {
         return $user->can('create_local_authority');
     }
 
-    /**
-     * Determine whether the user can update the model.
-     */
     public function update(User $user, LocalAuthority $localAuthority): bool
     {
         return $user->can('update_local_authority');
     }
 
-    /**
-     * Determine whether the user can delete the model.
-     */
     public function delete(User $user, LocalAuthority $localAuthority): bool
     {
         return $user->can('delete_local_authority');
     }
 
-    /**
-     * Determine whether the user can restore the model.
-     */
     public function restore(User $user, LocalAuthority $localAuthority): bool
     {
-        return $user->can('{{ Restore }}');
+        return $user->can('restore_local_authority'); // Fixed
     }
 
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
     public function forceDelete(User $user, LocalAuthority $localAuthority): bool
     {
-        return $user->can('{{ ForceDelete }}');
+        return $user->can('force_delete_local_authority'); // Fixed
     }
 
     public function reorder(User $user): bool
@@ -78,11 +65,11 @@ class LocalAuthorityPolicy
 
     public function forceDeleteAny(User $user): bool
     {
-        return $user->can('{{ ForceDeleteAny }}');
+        return $user->can('force_delete_any_local_authority'); // Fixed
     }
 
     public function restoreAny(User $user): bool
     {
-        return $user->can('{{ RestoreAny }}');
+        return $user->can('restore_any_local_authority'); // Fixed
     }
 }

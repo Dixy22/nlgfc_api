@@ -52,8 +52,6 @@ class PartnerResource extends Resource
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\ImageColumn::make('logo')
-                    ->searchable()
-                    ->sortable(),
 
             ])
             ->filters([

@@ -39,8 +39,6 @@ class ExecutiveManagementResource extends Resource
                             'Chief Executive Officer' => 'Chief Executive Officer',
                             'Director' => 'Director',
                         ]),
-                ])->columns(2),
-                Section::make('Other Details')->schema([
                     Forms\Components\FileUpload::make('image')
                         ->disk('public')
                         ->directory('executive-management')

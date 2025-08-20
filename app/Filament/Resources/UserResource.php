@@ -45,8 +45,6 @@ class UserResource extends Resource
                         ->unique(ignoreRecord: true)
                         ->placeholder('e.g: 0S2k6@example.com')
                         ->label('Email Address'),
-                ])->columns(2),
-                Section::make('Other Details')->schema([
                     Forms\Components\Select::make('roles')
                         ->relationship('roles', 'name')
                         ->required()
@@ -65,7 +63,7 @@ class UserResource extends Resource
                         ->searchable()
                         ->hidden(fn(Get $get): bool => $get('is_nlgfc'))
                         ->required(fn(Get $get): bool => !$get('is_nlgfc'))
-                ])->columns(3),
+                ])->columns(2),
                 Section::make('Security Details')
                     ->schema([
                         Forms\Components\TextInput::make('password')

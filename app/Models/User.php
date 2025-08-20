@@ -74,4 +74,9 @@ class User extends Authenticatable
     {
         return $query->where('is_nlgfc', false);
     }
+
+    public function vacancies()
+    {
+        return $this->hasMany(Vacancy::class);
+    }
 }

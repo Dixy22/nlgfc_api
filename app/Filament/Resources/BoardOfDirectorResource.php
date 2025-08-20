@@ -39,8 +39,6 @@ class BoardOfDirectorResource extends Resource
                             'Chairman' => 'Chairman',
                             'Member' => 'Member',
                         ]),
-                ])->columns(2),
-                Section::make('Other Details')->schema([
                     Forms\Components\FileUpload::make('image')
                         ->disk('public')
                         ->directory('board-of-directors')
@@ -50,7 +48,7 @@ class BoardOfDirectorResource extends Resource
                         ->label('Position')
                         ->options(function () {
                             $maxOrder = static::getModel()::max('sort_order') ?? 0;
-                            return collect(range(1, $maxOrder + 5))
+                            return collect(range(1, $maxOrder + 10))
                                 ->mapWithKeys(fn($i) => [$i => "Position {$i}"])
                                 ->toArray();
                         })

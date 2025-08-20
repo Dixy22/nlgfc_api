@@ -16,11 +16,13 @@ return new class extends Migration
             $table->string('category')->nullable();
             $table->string('subcategory')->nullable();
             $table->string('name');
+            $table->string('slug')->unique();
             $table->string('logo')->nullable();
             $table->text('description')->nullable();
             $table->foreignId('page_id')->nullable()->constrained()->nullOnDelete();
             $table->text('components')->nullable();
             $table->string('bg_image')->nullable();
+            $table->string('website')->nullable();
             $table->timestamps();
         });
     }

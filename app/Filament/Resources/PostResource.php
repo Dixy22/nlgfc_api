@@ -43,14 +43,6 @@ class PostResource extends Resource
                         ->required()
                         ->unique('posts', 'slug')
                         ->helperText('Will be auto-generated from title if left empty.'),
-                ])->columns(2),
-                Section::make('Other Details')->schema([
-                    Forms\Components\RichEditor::make('content')
-                        ->required()
-                        ->columnSpanFull(),
-                ])
-                    ->columns(1),
-                Section::make('Other Details')->schema([
                     Forms\Components\Select::make('category_id')
                         ->label('Category')
                         ->options(Category::all()->pluck('name', 'id'))
@@ -68,6 +60,12 @@ class PostResource extends Resource
                     Forms\Components\Hidden::make('local_authority_id')
                         ->default(fn() => Auth::user()->local_authority_id),
                 ])->columns(2),
+                Section::make('Other Details')->schema([
+                    Forms\Components\RichEditor::make('content')
+                        ->required()
+                        ->columnSpanFull(),
+                ])
+                    ->columns(1),
 
             ]);
     }

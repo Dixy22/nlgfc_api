@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Project extends Model
 {
     //
-    protected $fillable = ['name', 'category', 'subcategory', 'description', 'logo', 'bg_image', 'components', 'page_id'];
+    protected $fillable = ['name', 'slug', 'category', 'status', 'subcategory', 'description', 'logo', 'bg_image', 'components', 'website', 'page_id'];
 
     public function page()
     {
