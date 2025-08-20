@@ -12,12 +12,17 @@ class Page extends Model
 
     protected $fillable = ['title', 'slug']; // whatever you need
 
-     protected $casts = [
+    protected $casts = [
         'blocks' => 'array', //  $page->blocks returns an array
     ];
 
-      public function blocks(): MorphMany
+    public function blocks(): MorphMany
     {
         return $this->morphMany(PageBuilderBlock::class, 'page_builder_blockable');
+    }
+
+    public function projects()
+    {
+        return $this->hasMany(Project::class);
     }
 }

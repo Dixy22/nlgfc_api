@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class BoardOfDirector extends Model
+{
+    //
+    protected $fillable = [
+        'name',
+        'position',
+        'image',
+        'status',
+        'sort_order',
+        'bio',
+    ];
+}
