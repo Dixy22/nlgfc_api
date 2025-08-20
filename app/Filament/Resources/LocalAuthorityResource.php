@@ -2,17 +2,18 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\LocalAuthorityResource\Pages;
-use App\Filament\Resources\LocalAuthorityResource\RelationManagers;
-use App\Models\LocalAuthority;
 use Filament\Forms;
+use Filament\Tables;
 use Filament\Forms\Form;
+use Filament\Tables\Table;
+use Illuminate\Support\Str;
+use App\Models\LocalAuthority;
 use Filament\Resources\Resource;
 use Filament\Forms\Components\Section;
-use Filament\Tables;
-use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\LocalAuthorityResource\Pages;
+use App\Filament\Resources\LocalAuthorityResource\RelationManagers;
 
 class LocalAuthorityResource extends Resource
 {
@@ -31,7 +32,9 @@ class LocalAuthorityResource extends Resource
                         ->maxLength(255)
                         ->minLength(2)
                         ->label('Name')
-                        ->placeholder('e.g: Blantyre City Council'),
+                        ->placeholder('e.g: Blantyre City Council')
+                        ->reactive()
+                        ->afterStateUpdated(fn($state, callable $set) => $set('slug', Str::slug($state))),
                     Forms\Components\TextInput::make('slug')
                         ->label('Slug')
                         ->required()

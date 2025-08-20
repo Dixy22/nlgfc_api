@@ -9,4 +9,14 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateDocumentCategory extends CreateRecord
 {
     protected static string $resource = DocumentCategoryResource::class;
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
+
+    protected function getCreatedNotificationTitle(): ?string
+    {
+        return 'Document Category created';
+    }
 }

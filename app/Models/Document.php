@@ -13,7 +13,7 @@ class Document extends Model
         'name',
         'files',
         'user_id',
-        'category_id',
+        'document_category_id',
     ];
 
     protected $casts = ['files' => 'array'];

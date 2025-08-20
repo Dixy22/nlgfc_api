@@ -10,10 +10,13 @@ class EditDocumentCategory extends EditRecord
 {
     protected static string $resource = DocumentCategoryResource::class;
 
-    protected function getHeaderActions(): array
+    protected function getSavedNotificationTitle(): ?string
     {
-        return [
-            Actions\DeleteAction::make(),
-        ];
+        return 'Document Category updated';
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
     }
 }
