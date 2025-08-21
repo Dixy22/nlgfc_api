@@ -2,12 +2,12 @@
 
 namespace App\Policies;
 
-use App\Models\LocalAuthority;
+use App\Models\LAReport;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
-class LocalAuthorityPolicy
+class LAReportPolicy
 {
     use HandlesAuthorization;
 
@@ -16,15 +16,15 @@ class LocalAuthorityPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can('view_any_local_authority');
+        return $user->can('view_any_la_report');
     }
 
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, LocalAuthority $localAuthority): bool
+    public function view(User $user, LAReport $lAReport): bool
     {
-        return $user->can('view_local_authority');
+        return $user->can('view_la_report');
     }
 
     /**
@@ -32,23 +32,23 @@ class LocalAuthorityPolicy
      */
     public function create(User $user): bool
     {
-        return $user->can('create_local_authority');
+        return $user->can('create_la_report');
     }
 
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, LocalAuthority $localAuthority): bool
+    public function update(User $user, LAReport $lAReport): bool
     {
-        return $user->can('update_local_authority');
+        return $user->can('update_la_report');
     }
 
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, LocalAuthority $localAuthority): bool
+    public function delete(User $user, LAReport $lAReport): bool
     {
-        return $user->can('delete_local_authority');
+        return $user->can('delete_la_report');
     }
 
     /**
@@ -56,15 +56,15 @@ class LocalAuthorityPolicy
      */
     public function deleteAny(User $user): bool
     {
-        return $user->can('delete_any_local_authority');
+        return $user->can('delete_any_la_report');
     }
 
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, LocalAuthority $localAuthority): bool
+    public function restore(User $user, LAReport $lAReport): bool
     {
-        return $user->can('restore_local_authority');
+        return $user->can('restore_la_report');
     }
 
     /**
@@ -72,15 +72,15 @@ class LocalAuthorityPolicy
      */
     public function restoreAny(User $user): bool
     {
-        return $user->can('restore_any_local_authority');
+        return $user->can('restore_any_la_report');
     }
 
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, LocalAuthority $localAuthority): bool
+    public function forceDelete(User $user, LAReport $lAReport): bool
     {
-        return $user->can('force_delete_local_authority');
+        return $user->can('force_delete_la_report'); // FIXED
     }
 
     /**
@@ -88,7 +88,7 @@ class LocalAuthorityPolicy
      */
     public function forceDeleteAny(User $user): bool
     {
-        return $user->can('force_delete_any_local_authority');
+        return $user->can('force_delete_any_la_report'); // FIXED
     }
 
     /**
@@ -96,14 +96,14 @@ class LocalAuthorityPolicy
      */
     public function reorder(User $user): bool
     {
-        return $user->can('reorder_local_authority');
+        return $user->can('reorder_la_report');
     }
 
     /**
      * Determine whether the user can replicate.
      */
-    public function replicate(User $user, LocalAuthority $localAuthority): bool
+    public function replicate(User $user, LAReport $lAReport): bool
     {
-        return $user->can('replicate_local_authority');
+        return $user->can('replicate_la_report');
     }
 }

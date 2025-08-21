@@ -10,12 +10,12 @@ use App\Models\Project;
 use App\Models\Category;
 use App\Models\Division;
 use App\Models\Document;
+use App\Models\LAReport;
 use App\Models\Department;
 use Filament\Tables\Table;
 use App\Policies\PostPolicy;
 use App\Policies\RolePolicy;
 use App\Policies\UserPolicy;
-use App\Models\LocalAuthority;
 use App\Models\BoardOfDirector;
 use App\Policies\PartnerPolicy;
 use App\Policies\ProjectPolicy;
@@ -23,11 +23,11 @@ use App\Models\DocumentCategory;
 use App\Policies\CategoryPolicy;
 use App\Policies\DivisionPolicy;
 use App\Policies\DocumentPolicy;
+use App\Policies\LAReportPolicy;
 use App\Models\ProcurementNotice;
 use App\Policies\DepartmentPolicy;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use App\Policies\LocalAuthorityPolicy;
 use App\Policies\BoardOfDirectorPolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
@@ -54,7 +54,7 @@ class AppServiceProvider extends ServiceProvider
         ProcurementNotice::class => ProcurementNoticePolicy::class,
         User::class => UserPolicy::class,
         Role::class => RolePolicy::class,
-        LocalAuthority::class => LocalAuthorityPolicy::class
+        LAReport::class => LAReportPolicy::class
 
 
     ];

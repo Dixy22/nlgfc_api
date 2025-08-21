@@ -11,10 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('local_authorities', function (Blueprint $table) {
+        Schema::create('l_a_reports', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
-            $table->string('slug')->unique();
+            $table->string('title');
+            $table->string('file')->nullable();
+            $table->text('description')->nullable();
+            $table->string('type');
+            $table->string('period');
+            $table->foreignId('local_authority_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }
@@ -24,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('local_authorities');
+        Schema::dropIfExists('l_a_reports');
     }
 };

@@ -41,6 +41,11 @@ class LocalAuthorityResource extends Resource
                         ->unique('local_authorities', 'slug')
                         ->helperText('Will be auto-generated from title if left empty.'),
                 ])->columns(2),
+                Section::make('Local Authority Profile')->schema([
+                    Forms\Components\RichEditor::make('profile')
+                        ->required()
+                        ->columnSpanFull()
+                ])
             ]);
     }
 

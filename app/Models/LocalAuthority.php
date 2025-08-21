@@ -3,23 +3,24 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class LocalAuthority extends Model
 {
-    use AuthorizesRequests;
-
     //
     protected $table = 'local_authorities';
-    protected $fillable = ['name', 'slug'];
 
-    public function users()
+    protected $fillable = [
+        'name',
+        'profile',
+    ];
+
+    public function projects()
     {
-        return $this->hasMany(User::class);
+        return $this->hasMany(Project::class);
     }
 
-    public function posts()
+    public function LAReports()
     {
-        return $this->hasMany(Post::class);
+        return $this->hasMany(LAReport::class);
     }
 }
