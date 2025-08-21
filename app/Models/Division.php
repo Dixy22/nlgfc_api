@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Division extends Model
 {
+    use AuthorizesRequests;
+
     //
     protected $fillable = [
         'name',

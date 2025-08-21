@@ -8,6 +8,11 @@ use Illuminate\Http\Request;
 
 class BoardOfDirectorController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(BoardOfDirector::class, 'boardOfDirector');
+    }
+
     /**
      * Display a listing of the resource.
      */

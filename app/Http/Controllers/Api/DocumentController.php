@@ -5,9 +5,17 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Document;
 use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class DocumentController extends Controller
+
 {
+    use AuthorizesRequests;
+    public function __construct()
+    {
+        $this->authorizeResource(Document::class, 'document');
+    }
+
     /**
      * Display a listing of the resource.
      */

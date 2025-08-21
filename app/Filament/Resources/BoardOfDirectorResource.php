@@ -2,17 +2,17 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\BoardOfDirectorResource\Pages;
-use App\Filament\Resources\BoardOfDirectorResource\RelationManagers;
-use App\Models\BoardOfDirector;
 use Filament\Forms;
-use Filament\Forms\Components\Section;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Forms\Form;
 use Filament\Tables\Table;
+use App\Models\BoardOfDirector;
+use Filament\Resources\Resource;
+use Filament\Forms\Components\Section;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\BoardOfDirectorResource\Pages;
+use App\Filament\Resources\BoardOfDirectorResource\RelationManagers;
 
 class BoardOfDirectorResource extends Resource
 {
@@ -27,7 +27,7 @@ class BoardOfDirectorResource extends Resource
         return $form
             ->schema([
                 //
-                Section::make('Board Of Director Details')->schema([
+                Section::make('Executive Management Details')->schema([
                     Forms\Components\TextInput::make('name')
                         ->required()
                         ->maxLength(255)
@@ -36,12 +36,12 @@ class BoardOfDirectorResource extends Resource
                     Forms\Components\Select::make('position')
                         ->required()
                         ->options([
-                            'Chairman' => 'Chairman',
+                            'Board Chairperson' => 'Board Chairperson',
                             'Member' => 'Member',
                         ]),
                     Forms\Components\FileUpload::make('image')
                         ->disk('public')
-                        ->directory('board-of-directors')
+                        ->directory('executive-management')
                         ->image()
                         ->required(),
                     Forms\Components\Select::make('sort_order')
@@ -55,7 +55,7 @@ class BoardOfDirectorResource extends Resource
                         ->default(function () {
                             return (static::getModel()::max('sort_order') ?? 0) + 1;
                         })
-                        ->searchable()
+                        ->searchable(),
                 ])->columns(2),
                 Section::make('Biography')->schema([
                     Forms\Components\RichEditor::make('bio')
@@ -82,7 +82,6 @@ class BoardOfDirectorResource extends Resource
                     ->onColor('success')
                     ->offColor('danger')
                     ->onIcon('heroicon-o-check'),
-
             ])
             ->filters([
                 //

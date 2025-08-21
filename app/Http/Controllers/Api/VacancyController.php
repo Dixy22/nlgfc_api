@@ -8,6 +8,11 @@ use Illuminate\Http\Request;
 
 class VacancyController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Vacancy::class, 'vacancy');
+    }
+
     /**
      * Display a listing of the resource.
      */

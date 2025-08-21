@@ -8,6 +8,11 @@ use Illuminate\Http\Request;
 
 class ExecutiveManagementController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(ExecutiveManagement::class, 'executiveManagement');
+    }
+
     /**
      * Display a listing of the resource.
      */

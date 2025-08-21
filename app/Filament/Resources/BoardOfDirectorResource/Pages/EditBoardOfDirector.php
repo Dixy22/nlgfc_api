@@ -10,8 +10,10 @@ class EditBoardOfDirector extends EditRecord
 {
     protected static string $resource = BoardOfDirectorResource::class;
 
-    protected function getSavedNotificationTitle(): ?string
+    protected function getHeaderActions(): array
     {
-        return 'Board of Director updated.';
+        return [
+            Actions\DeleteAction::make(),
+        ];
     }
 }

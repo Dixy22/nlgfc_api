@@ -8,6 +8,11 @@ use Illuminate\Http\Request;
 
 class LocalAuthorityController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(LocalAuthority::class, 'localAuthority');
+    }
+
     /**
      * Display a listing of the resource.
      */
