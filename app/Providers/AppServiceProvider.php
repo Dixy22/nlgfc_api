@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Models\Post;
 use App\Models\Role;
 use App\Models\User;
+use App\Models\Video;
+use App\Models\LANews;
 use App\Models\Partner;
 use App\Models\Project;
 use App\Models\Category;
@@ -16,6 +18,9 @@ use Filament\Tables\Table;
 use App\Policies\PostPolicy;
 use App\Policies\RolePolicy;
 use App\Policies\UserPolicy;
+use App\Policies\VideoPolicy;
+use App\Models\LocalAuthority;
+use App\Policies\LANewsPolicy;
 use App\Models\BoardOfDirector;
 use App\Policies\PartnerPolicy;
 use App\Policies\ProjectPolicy;
@@ -27,11 +32,14 @@ use App\Policies\LAReportPolicy;
 use App\Models\ProcurementNotice;
 use App\Policies\DepartmentPolicy;
 use Illuminate\Support\Facades\DB;
+use App\Models\ExecutiveManagement;
 use Illuminate\Support\Facades\Gate;
+use App\Policies\LocalAuthorityPolicy;
 use App\Policies\BoardOfDirectorPolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use App\Policies\ProcurementNoticePolicy;
+use App\Policies\ExecutiveManagementPolicy;
 use BezhanSalleh\FilamentShield\FilamentShield;
 
 class AppServiceProvider extends ServiceProvider
@@ -43,6 +51,7 @@ class AppServiceProvider extends ServiceProvider
      */
     protected $policies = [
         BoardOfDirector::class => BoardOfDirectorPolicy::class,
+        ExecutiveManagement::class => ExecutiveManagementPolicy::class,
         Category::class => CategoryPolicy::class,
         DocumentCategory::class => CategoryPolicy::class,
         Department::class => DepartmentPolicy::class,
@@ -54,7 +63,11 @@ class AppServiceProvider extends ServiceProvider
         ProcurementNotice::class => ProcurementNoticePolicy::class,
         User::class => UserPolicy::class,
         Role::class => RolePolicy::class,
-        LAReport::class => LAReportPolicy::class
+        LocalAuthority::class => LocalAuthorityPolicy::class,
+        LAReport::class => LAReportPolicy::class,
+        LANews::class => LANewsPolicy::class,
+        Video::class => VideoPolicy::class,
+
 
 
     ];

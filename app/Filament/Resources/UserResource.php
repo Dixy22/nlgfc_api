@@ -15,6 +15,7 @@ use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Tabs\Tab;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\Rules\Password;
+use Spatie\Permission\Models\Role;
 use App\Filament\Resources\UserResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\UserResource\RelationManagers;
@@ -50,7 +51,8 @@ class UserResource extends Resource
                         ->required()
                         ->placeholder('Select Role...')
                         ->preload()
-                        ->searchable(),
+                        ->searchable()
+                        ->dehydrated(false), // This prevents trying to save to a column
                     Forms\Components\Toggle::make('is_nlgfc')
                         ->label('NLGFC Staff Member?')
                         ->live()
@@ -68,27 +70,26 @@ class UserResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('password')
                             ->password()
-                            ->required()
+                            ->required(fn($operation) => $operation === 'create') // Only required on create
                             ->rule(Password::default())
-                            ->minLength(8)  // Explicit minimum length
-                            ->maxLength(32) // More secure maximum length
+                            ->minLength(8)
+                            ->maxLength(32)
                             ->autocomplete('new-password')
                             ->dehydrated(fn($state): bool => filled($state))
                             ->dehydrateStateUsing(fn($state): string => Hash::make($state))
-                            ->live(debounce: 500) // Add debounce for better performance
-                            ->confirmed() // Better than manual same() check
+                            ->live(debounce: 500)
+                            ->confirmed()
                             ->label('Password'),
 
                         Forms\Components\TextInput::make('password_confirmation')
                             ->password()
-                            ->required()
+                            ->required(fn($operation) => $operation === 'create') // Only required on create
                             ->minLength(8)
                             ->maxLength(32)
                             ->autocomplete('new-password')
-                            ->label('Confirm Password'),
-                    ])
-                    ->columns(2)
-
+                            ->label('Confirm Password')
+                            ->dehydrated(false),
+                    ])->columns(2)
             ]);
     }
 

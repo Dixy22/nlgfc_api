@@ -16,6 +16,7 @@ class Document extends Model
         'name',
         'files',
         'user_id',
+        'description',
         'document_category_id',
     ];
 

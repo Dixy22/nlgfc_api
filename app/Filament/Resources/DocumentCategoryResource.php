@@ -32,8 +32,22 @@ class DocumentCategoryResource extends Resource
                         ->required()
                         ->maxLength(255)
                         ->minLength(2)
-                        ->label('Name')
-                        ->placeholder('e.g: Procurement'),
+                        ->label('Name'),
+
+                    Forms\Components\Select::make('parent_id')
+                        ->relationship('parent', 'name')
+                        ->searchable()
+                        ->preload()
+                        ->label('Parent Category')
+                        ->placeholder('Select parent category (optional)')
+                        ->options(function ($get, $set) {
+                            return DocumentCategory::mainCategories()->pluck('name', 'id');
+                        }),
+
+                    Forms\Components\TextInput::make('order')
+                        ->numeric()
+                        ->default(0)
+                        ->label('Display Order'),
                 ])
             ]);
     }

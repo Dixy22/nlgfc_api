@@ -13,16 +13,18 @@ return new class extends Migration
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
-            $table->string('category')->nullable();
-            $table->string('subcategory')->nullable();
             $table->string('name');
             $table->string('slug')->unique();
-            $table->string('logo')->nullable();
             $table->text('description')->nullable();
-            $table->foreignId('page_id')->nullable()->constrained()->nullOnDelete();
             $table->text('components')->nullable();
+            $table->string('logo')->nullable();
             $table->string('bg_image')->nullable();
             $table->string('website')->nullable();
+            // Use foreign keys for better data integrity
+            $table->foreignId('project_status_id')->constrained()->default(1); // current, upcoming, past
+            $table->foreignId('funding_type_id')->constrained()->default(1); // government, donor
+
+            $table->foreignId('page_id')->nullable()->constrained()->nullOnDelete();
             $table->timestamps();
         });
     }

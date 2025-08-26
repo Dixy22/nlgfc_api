@@ -1,0 +1,107 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use Filament\Forms;
+use Filament\Tables;
+use Filament\Forms\Form;
+use Filament\Tables\Table;
+use App\Models\LAProjectsStat;
+use Filament\Resources\Resource;
+use Filament\Forms\Components\Section;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\LAProjectsStatResource\Pages;
+use App\Filament\Resources\LAProjectsStatResource\RelationManagers;
+
+class LAProjectsStatResource extends Resource
+{
+    protected static ?string $model = LAProjectsStat::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-chart-bar';
+
+    protected static ?string $navigationGroup = 'Projects';
+
+    protected static ?int $navigationSort = 2;
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                //
+                Section::make('Project Statistics')->schema([
+                    Forms\Components\Select::make('project_id')
+                        ->relationship('project', 'name') // Adjust 'name' to your project title field
+                        ->required()
+                        ->searchable()
+                        ->preload()
+                        ->columnSpan(1),
+
+                    Forms\Components\Select::make('local_authority_id')
+                        ->relationship('localAuthority', 'name') // Adjust 'name' to your authority name field
+                        ->required()
+                        ->searchable()
+                        ->preload()
+                        ->columnSpan(1),
+
+                    Forms\Components\TextInput::make('total_projects')
+                        ->required()
+                        ->numeric()
+                        ->minValue(0)
+                        ->columnSpan(1),
+
+                    Forms\Components\TextInput::make('no_of_beneficiaries')
+                        ->numeric()
+                        ->minValue(0)
+                        ->nullable()
+                        ->columnSpan(1),
+
+                    Forms\Components\TextInput::make('total_funds_disbursed')
+                        ->required()
+                        ->numeric()
+                        ->minValue(0)
+                        ->step(0.01)
+                        ->prefix('K')
+                        ->columnSpan(2),
+                ])
+                    ->columns(2),
+
+
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                //
+            ])
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListLAProjectsStats::route('/'),
+            'create' => Pages\CreateLAProjectsStat::route('/create'),
+            'edit' => Pages\EditLAProjectsStat::route('/{record}/edit'),
+        ];
+    }
+}

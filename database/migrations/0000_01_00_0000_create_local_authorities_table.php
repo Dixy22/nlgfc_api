@@ -14,7 +14,9 @@ return new class extends Migration
         Schema::create('local_authorities', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('profle')->nullable();
+            $table->string('slug')->unique();
+            $table->string('profile')->nullable();
+            // $table->foreignId('page_id')->nullable()->constrained()->nullOnDelete();
             $table->timestamps();
         });
     }

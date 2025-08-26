@@ -14,6 +14,11 @@ return new class extends Migration
         Schema::create('document_categories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->foreignId('parent_id')
+                ->nullable()
+                ->constrained('document_categories')
+                ->cascadeOnDelete();
+            $table->integer('order')->default(0);
             $table->timestamps();
         });
     }

@@ -5,10 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Redberry\PageBuilderPlugin\Traits\HasPageBuilder;
 use Redberry\PageBuilderPlugin\Models\PageBuilderBlock;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Page extends Model
 {
-    use HasPageBuilder;
+    use HasPageBuilder, AuthorizesRequests;
 
     protected $fillable = ['title', 'slug']; // whatever you need
 
