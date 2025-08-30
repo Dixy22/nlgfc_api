@@ -2,9 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\LocalAuthority;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\LocalAuthority;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class LocalAuthorityPolicy
@@ -16,7 +15,7 @@ class LocalAuthorityPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can('view_any_local_authority');
+        return $user->can('view_any_local::authority');
     }
 
     /**
@@ -24,7 +23,7 @@ class LocalAuthorityPolicy
      */
     public function view(User $user, LocalAuthority $localAuthority): bool
     {
-        return $user->can('view_local_authority');
+        return $user->can('view_local::authority');
     }
 
     /**
@@ -32,7 +31,7 @@ class LocalAuthorityPolicy
      */
     public function create(User $user): bool
     {
-        return $user->can('create_local_authority');
+        return $user->can('create_local::authority');
     }
 
     /**
@@ -40,7 +39,7 @@ class LocalAuthorityPolicy
      */
     public function update(User $user, LocalAuthority $localAuthority): bool
     {
-        return $user->can('update_local_authority');
+        return $user->can('update_local::authority');
     }
 
     /**
@@ -48,7 +47,7 @@ class LocalAuthorityPolicy
      */
     public function delete(User $user, LocalAuthority $localAuthority): bool
     {
-        return $user->can('delete_local_authority');
+        return $user->can('delete_local::authority');
     }
 
     /**
@@ -56,31 +55,15 @@ class LocalAuthorityPolicy
      */
     public function deleteAny(User $user): bool
     {
-        return $user->can('delete_any_local_authority');
+        return $user->can('delete_any_local::authority');
     }
 
     /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, LocalAuthority $localAuthority): bool
-    {
-        return $user->can('restore_local_authority');
-    }
-
-    /**
-     * Determine whether the user can bulk restore.
-     */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_local_authority');
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, LocalAuthority $localAuthority): bool
     {
-        return $user->can('force_delete_local_authority');
+        return $user->can('force_delete_local::authority');
     }
 
     /**
@@ -88,15 +71,23 @@ class LocalAuthorityPolicy
      */
     public function forceDeleteAny(User $user): bool
     {
-        return $user->can('force_delete_any_local_authority');
+        return $user->can('force_delete_any_local::authority');
     }
 
     /**
-     * Determine whether the user can reorder.
+     * Determine whether the user can restore.
      */
-    public function reorder(User $user): bool
+    public function restore(User $user, LocalAuthority $localAuthority): bool
     {
-        return $user->can('reorder_local_authority');
+        return $user->can('restore_local::authority');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_local::authority');
     }
 
     /**
@@ -104,6 +95,14 @@ class LocalAuthorityPolicy
      */
     public function replicate(User $user, LocalAuthority $localAuthority): bool
     {
-        return $user->can('replicate_local_authority');
+        return $user->can('replicate_local::authority');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_local::authority');
     }
 }

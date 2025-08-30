@@ -3,11 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Post extends Model
 {
-    use AuthorizesRequests;
 
     //
     protected $fillable = ['title', 'content', 'slug', 'image', 'status', 'user_id', 'category_id', 'local_authority_id'];

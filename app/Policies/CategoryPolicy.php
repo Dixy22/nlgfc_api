@@ -2,9 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\Category;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\Category;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class CategoryPolicy
@@ -60,23 +59,7 @@ class CategoryPolicy
     }
 
     /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Category $category): bool
-    {
-        return $user->can('restore_category');
-    }
-
-    /**
-     * Determine whether the user can bulk restore.
-     */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_category');
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, Category $category): bool
     {
@@ -92,11 +75,19 @@ class CategoryPolicy
     }
 
     /**
-     * Determine whether the user can reorder.
+     * Determine whether the user can restore.
      */
-    public function reorder(User $user): bool
+    public function restore(User $user, Category $category): bool
     {
-        return $user->can('reorder_category');
+        return $user->can('restore_category');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_category');
     }
 
     /**
@@ -105,5 +96,13 @@ class CategoryPolicy
     public function replicate(User $user, Category $category): bool
     {
         return $user->can('replicate_category');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_category');
     }
 }

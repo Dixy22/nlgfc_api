@@ -48,7 +48,7 @@ class DocumentCategoryResource extends Resource
                         ->numeric()
                         ->default(0)
                         ->label('Display Order'),
-                ])
+                ])->columns(2)
             ]);
     }
 

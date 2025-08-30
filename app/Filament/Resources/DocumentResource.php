@@ -67,7 +67,7 @@ class DocumentResource extends Resource
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('document_category.name')
+                Tables\Columns\TextColumn::make('DocumentCategory.name')
                     ->searchable()
                     ->sortable(),
             ])

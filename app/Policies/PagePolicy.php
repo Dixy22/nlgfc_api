@@ -2,9 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\Page;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\Page;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class PagePolicy
@@ -60,23 +59,7 @@ class PagePolicy
     }
 
     /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Page $page): bool
-    {
-        return $user->can('restore_page');
-    }
-
-    /**
-     * Determine whether the user can bulk restore.
-     */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_page');
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, Page $page): bool
     {
@@ -92,11 +75,19 @@ class PagePolicy
     }
 
     /**
-     * Determine whether the user can reorder.
+     * Determine whether the user can restore.
      */
-    public function reorder(User $user): bool
+    public function restore(User $user, Page $page): bool
     {
-        return $user->can('reorder_page');
+        return $user->can('restore_page');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_page');
     }
 
     /**
@@ -105,5 +96,13 @@ class PagePolicy
     public function replicate(User $user, Page $page): bool
     {
         return $user->can('replicate_page');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_page');
     }
 }

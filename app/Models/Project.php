@@ -3,13 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Project extends Model
 {
-    use AuthorizesRequests;
-
-    //
     protected $fillable = [
         'name',
         'slug',
@@ -28,13 +24,11 @@ class Project extends Model
         return $this->belongsTo(Page::class);
     }
 
-    // Relationship for project status
     public function status()
     {
         return $this->belongsTo(ProjectStatus::class, 'project_status_id');
     }
 
-    // Relationship for funding type
     public function fundingType()
     {
         return $this->belongsTo(FundingType::class, 'funding_type_id');

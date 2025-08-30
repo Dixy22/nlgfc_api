@@ -2,9 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\ProcurementNotice;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\ProcurementNotice;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class ProcurementNoticePolicy
@@ -16,7 +15,7 @@ class ProcurementNoticePolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can('view_any_procurement_notice');
+        return $user->can('view_any_procurement::notice');
     }
 
     /**
@@ -24,7 +23,7 @@ class ProcurementNoticePolicy
      */
     public function view(User $user, ProcurementNotice $procurementNotice): bool
     {
-        return $user->can('view_procurement_notice');
+        return $user->can('view_procurement::notice');
     }
 
     /**
@@ -32,7 +31,7 @@ class ProcurementNoticePolicy
      */
     public function create(User $user): bool
     {
-        return $user->can('create_procurement_notice');
+        return $user->can('create_procurement::notice');
     }
 
     /**
@@ -40,7 +39,7 @@ class ProcurementNoticePolicy
      */
     public function update(User $user, ProcurementNotice $procurementNotice): bool
     {
-        return $user->can('update_procurement_notice');
+        return $user->can('update_procurement::notice');
     }
 
     /**
@@ -48,7 +47,7 @@ class ProcurementNoticePolicy
      */
     public function delete(User $user, ProcurementNotice $procurementNotice): bool
     {
-        return $user->can('delete_procurement_notice');
+        return $user->can('delete_procurement::notice');
     }
 
     /**
@@ -56,31 +55,15 @@ class ProcurementNoticePolicy
      */
     public function deleteAny(User $user): bool
     {
-        return $user->can('delete_any_procurement_notice');
+        return $user->can('delete_any_procurement::notice');
     }
 
     /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, ProcurementNotice $procurementNotice): bool
-    {
-        return $user->can('restore_procurement_notice');
-    }
-
-    /**
-     * Determine whether the user can bulk restore.
-     */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_procurement_notice');
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, ProcurementNotice $procurementNotice): bool
     {
-        return $user->can('force_delete_procurement_notice');
+        return $user->can('force_delete_procurement::notice');
     }
 
     /**
@@ -88,15 +71,23 @@ class ProcurementNoticePolicy
      */
     public function forceDeleteAny(User $user): bool
     {
-        return $user->can('force_delete_any_procurement_notice');
+        return $user->can('force_delete_any_procurement::notice');
     }
 
     /**
-     * Determine whether the user can reorder.
+     * Determine whether the user can restore.
      */
-    public function reorder(User $user): bool
+    public function restore(User $user, ProcurementNotice $procurementNotice): bool
     {
-        return $user->can('reorder_procurement_notice');
+        return $user->can('restore_procurement::notice');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_procurement::notice');
     }
 
     /**
@@ -104,6 +95,14 @@ class ProcurementNoticePolicy
      */
     public function replicate(User $user, ProcurementNotice $procurementNotice): bool
     {
-        return $user->can('replicate_procurement_notice');
+        return $user->can('replicate_procurement::notice');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_procurement::notice');
     }
 }

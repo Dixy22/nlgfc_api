@@ -10,10 +10,13 @@ class EditLAProjectsStat extends EditRecord
 {
     protected static string $resource = LAProjectsStatResource::class;
 
-    protected function getHeaderActions(): array
+    protected function getRedirectUrl(): ?string
     {
-        return [
-            Actions\DeleteAction::make(),
-        ];
+        return $this->getResource()::getUrl('index');
+    }
+
+    protected function getSavedNotificationTitle(): ?string
+    {
+        return 'LA Projects Stat Updated';
     }
 }

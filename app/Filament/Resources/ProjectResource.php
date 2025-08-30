@@ -76,7 +76,7 @@ class ProjectResource extends Resource
                         ->label('Project Logo')
                         ->image()
                         ->helperText('Recommended size: 300x300px')
-                        ->maxSize(1024),
+                        ->maxSize(4096),
 
                     Forms\Components\FileUpload::make('bg_image')
                         ->disk('public')
@@ -84,7 +84,7 @@ class ProjectResource extends Resource
                         ->label('Background Image')
                         ->image()
                         ->helperText('Recommended size: 1200x600px')
-                        ->maxSize(2048),
+                        ->maxSize(65536),
                 ])->columns(2),
 
                 Section::make('Project Description')->schema([
@@ -101,19 +101,16 @@ class ProjectResource extends Resource
                 ]),
 
                 Section::make('Project Components')->schema([
-                    Forms\Components\Repeater::make('components')
-                        ->schema([
-                            Forms\Components\TextInput::make('title')
-                                ->required()
-                                ->placeholder('Component Title'),
-                            Forms\Components\RichEditor::make('description')
-                                ->required()
-                                ->placeholder('Component Description'),
-                        ])
-                        ->defaultItems(1)
+                    Forms\Components\RichEditor::make('components')
+                        ->required()
                         ->columnSpanFull()
-                        ->collapsible()
-                        ->itemLabel(fn(array $state): ?string => $state['title'] ?? null),
+                        ->toolbarButtons([
+                            'bold',
+                            'italic',
+                            'link',
+                            'bulletList',
+                            'orderedList'
+                        ]),
                 ]),
             ]);
     }

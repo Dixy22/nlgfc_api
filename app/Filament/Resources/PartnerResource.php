@@ -49,14 +49,13 @@ class PartnerResource extends Resource
 
                 //
                 Tables\Columns\TextColumn::make('name')
-                    ->searchable()
-                    ->sortable(),
-                Tables\Columns\ImageColumn::make('logo')
-                    ->disk('public')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('logo')
+                    ->label('Logo URL')
                     ->getStateUsing(function ($record) {
-                        return $record->logo ? Storage::disk('public')->url($record->logo) : null;
+                        return Storage::disk('public')->url($record->logo);
                     })
-
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //
@@ -64,6 +63,7 @@ class PartnerResource extends Resource
             ->actions([
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

@@ -75,6 +75,15 @@ class LAReportResource extends Resource
         return $table
             ->columns([
                 //
+                Tables\Columns\TextColumn::make('title')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('type')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('period')
+                    ->searchable()
+                    ->sortable(),
             ])
             ->filters([
                 //

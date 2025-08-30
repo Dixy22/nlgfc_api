@@ -3,11 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Document extends Model
 {
-    use AuthorizesRequests;
 
     //
     protected $table = 'documents';
@@ -23,12 +21,9 @@ class Document extends Model
     protected $casts = ['files' => 'array'];
 
 
-
-
-
-    public function category()
+    public function DocumentCategory()
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(DocumentCategory::class);
     }
 
     public function user()

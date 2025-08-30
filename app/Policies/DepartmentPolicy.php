@@ -2,9 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\Department;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\Department;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class DepartmentPolicy
@@ -60,23 +59,7 @@ class DepartmentPolicy
     }
 
     /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Department $department): bool
-    {
-        return $user->can('restore_department');
-    }
-
-    /**
-     * Determine whether the user can bulk restore.
-     */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_department');
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, Department $department): bool
     {
@@ -92,11 +75,19 @@ class DepartmentPolicy
     }
 
     /**
-     * Determine whether the user can reorder.
+     * Determine whether the user can restore.
      */
-    public function reorder(User $user): bool
+    public function restore(User $user, Department $department): bool
     {
-        return $user->can('reorder_department');
+        return $user->can('restore_department');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_department');
     }
 
     /**
@@ -105,5 +96,13 @@ class DepartmentPolicy
     public function replicate(User $user, Department $department): bool
     {
         return $user->can('replicate_department');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_department');
     }
 }

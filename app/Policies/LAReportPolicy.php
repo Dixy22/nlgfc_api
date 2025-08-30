@@ -2,9 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\LAReport;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\LAReport;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class LAReportPolicy
@@ -16,7 +15,7 @@ class LAReportPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can('view_any_la_report');
+        return $user->can('view_any_l::a::report');
     }
 
     /**
@@ -24,7 +23,7 @@ class LAReportPolicy
      */
     public function view(User $user, LAReport $lAReport): bool
     {
-        return $user->can('view_la_report');
+        return $user->can('view_l::a::report');
     }
 
     /**
@@ -32,7 +31,7 @@ class LAReportPolicy
      */
     public function create(User $user): bool
     {
-        return $user->can('create_la_report');
+        return $user->can('create_l::a::report');
     }
 
     /**
@@ -40,7 +39,7 @@ class LAReportPolicy
      */
     public function update(User $user, LAReport $lAReport): bool
     {
-        return $user->can('update_la_report');
+        return $user->can('update_l::a::report');
     }
 
     /**
@@ -48,7 +47,7 @@ class LAReportPolicy
      */
     public function delete(User $user, LAReport $lAReport): bool
     {
-        return $user->can('delete_la_report');
+        return $user->can('delete_l::a::report');
     }
 
     /**
@@ -56,31 +55,15 @@ class LAReportPolicy
      */
     public function deleteAny(User $user): bool
     {
-        return $user->can('delete_any_la_report');
+        return $user->can('delete_any_l::a::report');
     }
 
     /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, LAReport $lAReport): bool
-    {
-        return $user->can('restore_la_report');
-    }
-
-    /**
-     * Determine whether the user can bulk restore.
-     */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_la_report');
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, LAReport $lAReport): bool
     {
-        return $user->can('force_delete_la_report'); // FIXED
+        return $user->can('force_delete_l::a::report');
     }
 
     /**
@@ -88,15 +71,23 @@ class LAReportPolicy
      */
     public function forceDeleteAny(User $user): bool
     {
-        return $user->can('force_delete_any_la_report'); // FIXED
+        return $user->can('force_delete_any_l::a::report');
     }
 
     /**
-     * Determine whether the user can reorder.
+     * Determine whether the user can restore.
      */
-    public function reorder(User $user): bool
+    public function restore(User $user, LAReport $lAReport): bool
     {
-        return $user->can('reorder_la_report');
+        return $user->can('restore_l::a::report');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_l::a::report');
     }
 
     /**
@@ -104,6 +95,14 @@ class LAReportPolicy
      */
     public function replicate(User $user, LAReport $lAReport): bool
     {
-        return $user->can('replicate_la_report');
+        return $user->can('replicate_l::a::report');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_l::a::report');
     }
 }

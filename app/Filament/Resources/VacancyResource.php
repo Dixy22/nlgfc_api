@@ -34,7 +34,7 @@ class VacancyResource extends Resource
                         ->minLength(2)
                         ->label('Title')
                         ->placeholder('e.g: Finance Officer')
-                        ->reactive()
+                        // ->reactive()
                         ->afterStateUpdated(fn($state, callable $set) => $set('slug', Str::slug($state))),
                     Forms\Components\TextInput::make('slug')
                         ->label('Slug')
@@ -45,6 +45,7 @@ class VacancyResource extends Resource
                         ->label('Department')
                         ->relationship('department', 'name')
                         ->searchable()
+                        ->preload() 
                         ->required(),
                     Forms\Components\Hidden::make('user_id')
                         ->default(fn() => Auth::user()->id),

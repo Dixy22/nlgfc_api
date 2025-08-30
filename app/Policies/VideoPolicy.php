@@ -2,9 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\Video;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\Video;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class VideoPolicy
@@ -60,23 +59,7 @@ class VideoPolicy
     }
 
     /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Video $video): bool
-    {
-        return $user->can('restore_video');
-    }
-
-    /**
-     * Determine whether the user can bulk restore.
-     */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_video');
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, Video $video): bool
     {
@@ -92,11 +75,19 @@ class VideoPolicy
     }
 
     /**
-     * Determine whether the user can reorder.
+     * Determine whether the user can restore.
      */
-    public function reorder(User $user): bool
+    public function restore(User $user, Video $video): bool
     {
-        return $user->can('reorder_video');
+        return $user->can('restore_video');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_video');
     }
 
     /**
@@ -105,5 +96,13 @@ class VideoPolicy
     public function replicate(User $user, Video $video): bool
     {
         return $user->can('replicate_video');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_video');
     }
 }

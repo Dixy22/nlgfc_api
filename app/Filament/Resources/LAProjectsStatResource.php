@@ -75,11 +75,27 @@ class LAProjectsStatResource extends Resource
         return $table
             ->columns([
                 //
+                Tables\Columns\TextColumn::make('project.name')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('localAuthority.name')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('total_projects')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('no_of_beneficiaries')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('total_funds_disbursed')
+                    ->searchable()
+                    ->sortable(),
             ])
             ->filters([
                 //
             ])
             ->actions([
+                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([

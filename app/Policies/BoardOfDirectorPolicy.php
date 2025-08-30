@@ -2,9 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\BoardOfDirector;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\BoardOfDirector;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class BoardOfDirectorPolicy
@@ -60,23 +59,7 @@ class BoardOfDirectorPolicy
     }
 
     /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, BoardOfDirector $boardOfDirector): bool
-    {
-        return $user->can('restore_board::of::director');
-    }
-
-    /**
-     * Determine whether the user can bulk restore.
-     */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_board::of::director');
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, BoardOfDirector $boardOfDirector): bool
     {
@@ -92,11 +75,19 @@ class BoardOfDirectorPolicy
     }
 
     /**
-     * Determine whether the user can reorder.
+     * Determine whether the user can restore.
      */
-    public function reorder(User $user): bool
+    public function restore(User $user, BoardOfDirector $boardOfDirector): bool
     {
-        return $user->can('reorder_board::of::director');
+        return $user->can('restore_board::of::director');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_board::of::director');
     }
 
     /**
@@ -105,5 +96,13 @@ class BoardOfDirectorPolicy
     public function replicate(User $user, BoardOfDirector $boardOfDirector): bool
     {
         return $user->can('replicate_board::of::director');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_board::of::director');
     }
 }

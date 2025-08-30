@@ -2,18 +2,20 @@
 
 namespace App\Policies;
 
-use App\Models\LAProjectsStat;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\LAProjectsStat;
+use Illuminate\Auth\Access\HandlesAuthorization;
 
 class LAProjectsStatPolicy
 {
+    use HandlesAuthorization;
+
     /**
      * Determine whether the user can view any models.
      */
     public function viewAny(User $user): bool
     {
-        return false;
+        return $user->can('view_any_l::a::projects::stat');
     }
 
     /**
@@ -21,7 +23,7 @@ class LAProjectsStatPolicy
      */
     public function view(User $user, LAProjectsStat $lAProjectsStat): bool
     {
-        return false;
+        return $user->can('view_l::a::projects::stat');
     }
 
     /**
@@ -29,7 +31,7 @@ class LAProjectsStatPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->can('create_l::a::projects::stat');
     }
 
     /**
@@ -37,7 +39,7 @@ class LAProjectsStatPolicy
      */
     public function update(User $user, LAProjectsStat $lAProjectsStat): bool
     {
-        return false;
+        return $user->can('update_l::a::projects::stat');
     }
 
     /**
@@ -45,22 +47,62 @@ class LAProjectsStatPolicy
      */
     public function delete(User $user, LAProjectsStat $lAProjectsStat): bool
     {
-        return false;
+        return $user->can('delete_l::a::projects::stat');
     }
 
     /**
-     * Determine whether the user can restore the model.
+     * Determine whether the user can bulk delete.
      */
-    public function restore(User $user, LAProjectsStat $lAProjectsStat): bool
+    public function deleteAny(User $user): bool
     {
-        return false;
+        return $user->can('delete_any_l::a::projects::stat');
     }
 
     /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, LAProjectsStat $lAProjectsStat): bool
     {
-        return false;
+        return $user->can('force_delete_l::a::projects::stat');
+    }
+
+    /**
+     * Determine whether the user can permanently bulk delete.
+     */
+    public function forceDeleteAny(User $user): bool
+    {
+        return $user->can('force_delete_any_l::a::projects::stat');
+    }
+
+    /**
+     * Determine whether the user can restore.
+     */
+    public function restore(User $user, LAProjectsStat $lAProjectsStat): bool
+    {
+        return $user->can('restore_l::a::projects::stat');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_l::a::projects::stat');
+    }
+
+    /**
+     * Determine whether the user can replicate.
+     */
+    public function replicate(User $user, LAProjectsStat $lAProjectsStat): bool
+    {
+        return $user->can('replicate_l::a::projects::stat');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_l::a::projects::stat');
     }
 }

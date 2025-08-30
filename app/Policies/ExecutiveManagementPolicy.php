@@ -2,9 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\ExecutiveManagement;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\ExecutiveManagement;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class ExecutiveManagementPolicy
@@ -60,23 +59,7 @@ class ExecutiveManagementPolicy
     }
 
     /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, ExecutiveManagement $executiveManagement): bool
-    {
-        return $user->can('restore_executive::management');
-    }
-
-    /**
-     * Determine whether the user can bulk restore.
-     */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_executive::management');
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, ExecutiveManagement $executiveManagement): bool
     {
@@ -92,11 +75,19 @@ class ExecutiveManagementPolicy
     }
 
     /**
-     * Determine whether the user can reorder.
+     * Determine whether the user can restore.
      */
-    public function reorder(User $user): bool
+    public function restore(User $user, ExecutiveManagement $executiveManagement): bool
     {
-        return $user->can('reorder_executive::management');
+        return $user->can('restore_executive::management');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_executive::management');
     }
 
     /**
@@ -105,5 +96,13 @@ class ExecutiveManagementPolicy
     public function replicate(User $user, ExecutiveManagement $executiveManagement): bool
     {
         return $user->can('replicate_executive::management');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_executive::management');
     }
 }

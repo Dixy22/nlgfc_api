@@ -2,9 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\Post;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use App\Models\Post;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class PostPolicy
@@ -60,23 +59,7 @@ class PostPolicy
     }
 
     /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Post $post): bool
-    {
-        return $user->can('restore_post');
-    }
-
-    /**
-     * Determine whether the user can bulk restore.
-     */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_post');
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can permanently delete.
      */
     public function forceDelete(User $user, Post $post): bool
     {
@@ -92,11 +75,19 @@ class PostPolicy
     }
 
     /**
-     * Determine whether the user can reorder.
+     * Determine whether the user can restore.
      */
-    public function reorder(User $user): bool
+    public function restore(User $user, Post $post): bool
     {
-        return $user->can('reorder_post');
+        return $user->can('restore_post');
+    }
+
+    /**
+     * Determine whether the user can bulk restore.
+     */
+    public function restoreAny(User $user): bool
+    {
+        return $user->can('restore_any_post');
     }
 
     /**
@@ -105,5 +96,13 @@ class PostPolicy
     public function replicate(User $user, Post $post): bool
     {
         return $user->can('replicate_post');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_post');
     }
 }

@@ -3,12 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Vacancy extends Model
 {
-    use AuthorizesRequests;
-
     //
     protected $table = 'vacancies';
     protected $fillable = [

@@ -2,27 +2,28 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class AdminSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
-        User::firstOrCreate(
-            ['email' => 'aggie.majawa@gmail.com'], // Search criteria
-            [                              // Create attributes if not found
+        $superAdmin = User::firstOrCreate(
+            ['email' => 'aggie.majawa@gmail.com'],
+            [
                 'name' => 'Super Admin',
-                'password' => bcrypt('12345678'),
+                'password' => Hash::make('12345678'), // Use Hash facade instead of bcrypt()
                 'is_nlgfc' => true,
                 'is_active' => true,
-                'email_verified_at' => now(), // Important for security
+                'email_verified_at' => now(),
             ]
-        )->assignRole('super_admin');
+        );
+
+        // Check if role exists before assigning
+        if ($superAdmin && \Spatie\Permission\Models\Role::where('name', 'super_admin')->exists()) {
+            $superAdmin->assignRole('super_admin');
+        }
     }
 }

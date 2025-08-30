@@ -42,7 +42,7 @@ class DivisionResource extends Resource
                         ->label('Description')
                         ->placeholder('e.g: Procurement department')
                         ->columnSpan(2),
-                ])
+                ])->columns(2)
             ]);
     }
 

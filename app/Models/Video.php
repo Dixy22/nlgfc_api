@@ -3,12 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Video extends Model
 {
     //
-    use AuthorizesRequests;
+
     protected $fillable = [
         'name',
         'url',

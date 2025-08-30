@@ -15,6 +15,7 @@ use App\Models\Document;
 use App\Models\LAReport;
 use App\Models\Department;
 use Filament\Tables\Table;
+use PhpParser\Comment\Doc;
 use App\Policies\PostPolicy;
 use App\Policies\RolePolicy;
 use App\Policies\UserPolicy;
@@ -38,6 +39,7 @@ use App\Policies\LocalAuthorityPolicy;
 use App\Policies\BoardOfDirectorPolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
+use App\Policies\DocumentCategoryPolicy;
 use App\Policies\ProcurementNoticePolicy;
 use App\Policies\ExecutiveManagementPolicy;
 use BezhanSalleh\FilamentShield\FilamentShield;
@@ -53,7 +55,7 @@ class AppServiceProvider extends ServiceProvider
         BoardOfDirector::class => BoardOfDirectorPolicy::class,
         ExecutiveManagement::class => ExecutiveManagementPolicy::class,
         Category::class => CategoryPolicy::class,
-        DocumentCategory::class => CategoryPolicy::class,
+        DocumentCategory::class => DocumentCategoryPolicy::class,
         Department::class => DepartmentPolicy::class,
         Division::class => DivisionPolicy::class,
         Document::class => DocumentPolicy::class,
