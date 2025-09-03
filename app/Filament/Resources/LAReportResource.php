@@ -23,6 +23,7 @@ class LAReportResource extends Resource
 
     public static function form(Form $form): Form
     {
+        $user = Auth::user();
         return $form
             ->schema([
                 //
@@ -45,13 +46,16 @@ class LAReportResource extends Resource
                             'annually' => 'Annually',
                         ])
                         ->required(),
-                    Forms\Components\Hidden::make('local_authority_id')
-                        ->default(function () {
-                            $user = Auth::user();
-                            // Only set local_authority_id if user is not from NLGFC
-                            return $user->is_nlgfc ? null : $user->local_authority_id;
-                        })
-                        ->dehydrated(),
+                    // Only show authority selector to NLGFC users
+                    Forms\Components\Select::make('local_authority_id')
+                        ->relationship('localAuthority', 'name')
+                        ->required()
+                        ->searchable()
+                        ->preload()
+                        ->default($user->local_authority_id)
+                        ->disabled(fn() => (bool) $user->local_authority_id)
+                        ->hidden(fn() => !$user->is_nlgfc)
+                        ->columnSpan(1),
                     Forms\Components\FileUpload::make('file')
                         ->label('Report File')
                         ->acceptedFileTypes(['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
@@ -60,6 +64,8 @@ class LAReportResource extends Resource
                         ->downloadable()
                         ->openable()
                         ->previewable(false),
+                    Forms\Components\Hidden::make('user_id')
+                        ->default(Auth::id()),
                 ])->columns(2),
                 Section::make('LA Report Description')->schema([
                     Forms\Components\RichEditor::make('description')

@@ -18,6 +18,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('type');
             $table->string('period');
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('local_authority_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });

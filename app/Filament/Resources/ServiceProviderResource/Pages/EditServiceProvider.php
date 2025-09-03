@@ -10,10 +10,13 @@ class EditServiceProvider extends EditRecord
 {
     protected static string $resource = ServiceProviderResource::class;
 
-    protected function getHeaderActions(): array
+    protected function getRedirectUrl(): ?string
     {
-        return [
-            Actions\DeleteAction::make(),
-        ];
+        return $this->getResource()::getUrl('index');
+    }
+
+    protected function getSavedNotificationTitle(): ?string
+    {
+        return 'Service Provider Updated';
     }
 }

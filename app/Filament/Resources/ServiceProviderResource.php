@@ -9,6 +9,7 @@ use Filament\Tables\Table;
 use App\Models\ServiceProvider;
 use Filament\Resources\Resource;
 use Filament\Forms\Components\Section;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\ServiceProviderResource\Pages;
@@ -50,7 +51,9 @@ class ServiceProviderResource extends Resource
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\ImageColumn::make('logo'),
+                Tables\Columns\TextColumn::make('logo')
+                    ->label('Logo Path (Debug)')
+                    ->wrap(),
             ])
             ->filters([
                 //

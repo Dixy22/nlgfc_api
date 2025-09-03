@@ -14,4 +14,9 @@ class EditExecutiveManagement extends EditRecord
     {
         return 'Executive Management updated.';
     }
+
+    protected function getRedirectUrl(): ?string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

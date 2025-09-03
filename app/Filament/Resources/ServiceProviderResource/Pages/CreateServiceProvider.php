@@ -9,4 +9,14 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateServiceProvider extends CreateRecord
 {
     protected static string $resource = ServiceProviderResource::class;
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
+
+    protected function getCreatedNotificationTitle(): ?string
+    {
+        return 'Service Provider Created';
+    }
 }

@@ -8,6 +8,7 @@ use Filament\Forms\Form;
 use Filament\Tables\Table;
 use App\Models\LAProjectsStat;
 use Filament\Resources\Resource;
+use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Components\Section;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -26,6 +27,7 @@ class LAProjectsStatResource extends Resource
 
     public static function form(Form $form): Form
     {
+        $user = Auth::user();
         return $form
             ->schema([
                 //
@@ -37,11 +39,15 @@ class LAProjectsStatResource extends Resource
                         ->preload()
                         ->columnSpan(1),
 
+                    // Only show authority selector to NLGFC users
                     Forms\Components\Select::make('local_authority_id')
-                        ->relationship('localAuthority', 'name') // Adjust 'name' to your authority name field
+                        ->relationship('localAuthority', 'name')
                         ->required()
                         ->searchable()
                         ->preload()
+                        ->default($user->local_authority_id)
+                        ->disabled(fn() => (bool) $user->local_authority_id)
+                        ->hidden(fn() => !$user->is_nlgfc)
                         ->columnSpan(1),
 
                     Forms\Components\TextInput::make('total_projects')
@@ -63,6 +69,8 @@ class LAProjectsStatResource extends Resource
                         ->step(0.01)
                         ->prefix('K')
                         ->columnSpan(2),
+                    Forms\Components\Hidden::make('user_id')
+                        ->default(Auth::id()),
                 ])
                     ->columns(2),
 
@@ -73,6 +81,7 @@ class LAProjectsStatResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->query(LAProjectsStat::byAuthority())
             ->columns([
                 //
                 Tables\Columns\TextColumn::make('project.name')

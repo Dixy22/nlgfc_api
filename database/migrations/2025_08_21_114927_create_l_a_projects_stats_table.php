@@ -17,6 +17,7 @@ return new class extends Migration
             $table->integer('no_of_beneficiaries')->nullable();
             $table->decimal('total_funds_disbursed', 10, 2);
             $table->foreignId('project_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('local_authority_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });

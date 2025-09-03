@@ -80,4 +80,19 @@ class User extends Authenticatable
     {
         return $this->hasMany(Vacancy::class);
     }
+
+    public function LANews()
+    {
+        return $this->hasMany(LANews::class);
+    }
+
+    public function reports()
+    {
+        return $this->hasMany(LAReport::class);
+    }
+
+    public function projectsStats()
+    {
+        return $this->hasMany(LAProjectsStat::class);
+    }
 }

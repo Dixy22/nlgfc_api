@@ -9,6 +9,7 @@ use Filament\Forms\Form;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
 use Filament\Resources\Resource;
+use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Components\Section;
 use Illuminate\Database\Eloquent\Builder;
 use App\Filament\Resources\LANewsResource\Pages;
@@ -23,6 +24,7 @@ class LANewsResource extends Resource
 
     public static function form(Form $form): Form
     {
+        $user = Auth::user();
         return $form
             ->schema([
                 //
@@ -47,6 +49,15 @@ class LANewsResource extends Resource
                     Forms\Components\RichEditor::make('content')
                         ->required()
                         ->columnSpanFull(),
+                    Forms\Components\Select::make('local_authority_id')
+                        ->relationship('local_authority', 'name')
+                        ->label('Local Authority')
+                        ->required()
+                        ->default($user->local_authority_id)
+                        ->disabled(fn() => (bool) $user->local_authority_id)
+                        ->hidden(fn() => !$user->is_nlgfc),
+                    Forms\Components\Hidden::make('user_id')
+                        ->default(Auth::id()),
                 ])->columns(2),
             ]);
     }
@@ -54,6 +65,7 @@ class LANewsResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->query(LANews::byAuthority())
             ->columns([
                 //
                 Tables\Columns\TextColumn::make('title'),

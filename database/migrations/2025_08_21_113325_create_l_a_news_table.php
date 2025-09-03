@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->text('content')->nullable();
             $table->string('status')->default('draft');
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('image')->nullable();
             $table->foreignId('local_authority_id')
                 ->nullable()

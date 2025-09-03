@@ -36,8 +36,10 @@ class ExecutiveManagementResource extends Resource
                     Forms\Components\Select::make('position')
                         ->required()
                         ->options([
-                            'Chief Executive Officer' => 'Chief Executive Officer',
-                            'Director' => 'Director',
+                            'Executive Director' => 'Executive Director',
+                            'Director of Social & Economic Development Services' => 'Director of Social & Economic Development Services',
+                            'Director of Finance & Fiscal Decentralization' => 'Director of Finance & Fiscal Decentralization',
+                            'Director of Administration & Corporate Services' => 'Director of Administration & Corporate Services',
                         ]),
                     Forms\Components\FileUpload::make('image')
                         ->disk('public')
@@ -90,6 +92,7 @@ class ExecutiveManagementResource extends Resource
                 //
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
