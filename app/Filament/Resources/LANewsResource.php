@@ -20,7 +20,7 @@ class LANewsResource extends Resource
 {
     protected static ?string $model = LANews::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-newspaper';
 
     public static function form(Form $form): Form
     {
@@ -53,9 +53,18 @@ class LANewsResource extends Resource
                         ->relationship('local_authority', 'name')
                         ->label('Local Authority')
                         ->required()
+                        ->searchable()
+                        ->preload()
                         ->default($user->local_authority_id)
                         ->disabled(fn() => (bool) $user->local_authority_id)
                         ->hidden(fn() => !$user->is_nlgfc),
+
+                    // Hidden field for DIO users to automatically set their local_authority_id
+                    Forms\Components\Hidden::make('local_authority_id')
+                        ->default(fn() => $user->local_authority_id)
+                        ->dehydrated()
+                        ->hidden(fn() => $user->is_nlgfc),
+
                     Forms\Components\Hidden::make('user_id')
                         ->default(Auth::id()),
                 ])->columns(2),
@@ -69,10 +78,21 @@ class LANewsResource extends Resource
             ->columns([
                 //
                 Tables\Columns\TextColumn::make('title'),
-                Tables\Columns\ImageColumn::make('image'),
+                Tables\Columns\ImageColumn::make('image')
+                    ->circular()
+                    ->height(80)
+                    ->width(80)
+                    ->getStateUsing(function ($record) {
+                        return $record->image ? asset('storage/' . $record->image) : null;
+                    }),
                 Tables\Columns\TextColumn::make('user.name')
                     ->searchable()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('local_authority.name')
+                    ->label('Local Authority')
+                    ->searchable()
+                    ->sortable()
+                    ->toggleable(),
                 Tables\Columns\SelectColumn::make('status')
                     ->options([
                         'draft' => 'Draft',

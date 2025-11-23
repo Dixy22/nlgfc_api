@@ -50,6 +50,11 @@ class LAProjectsStatResource extends Resource
                         ->hidden(fn() => !$user->is_nlgfc)
                         ->columnSpan(1),
 
+                    // Hidden field for DIO users to automatically set their local_authority_id
+                    Forms\Components\Hidden::make('local_authority_id')
+                        ->default($user->local_authority_id)
+                        ->hidden(fn() => $user->is_nlgfc),
+
                     Forms\Components\TextInput::make('total_projects')
                         ->required()
                         ->numeric()

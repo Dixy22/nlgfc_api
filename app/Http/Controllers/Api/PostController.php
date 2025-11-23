@@ -10,11 +10,42 @@ use Illuminate\Http\Response;
 class PostController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of the resource with pagination.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(Post::with('category')->get());
+        $perPage = $request->get('per_page', 15);
+        $query = Post::with(['category', 'localAuthority', 'user'])
+            ->where('status', 'published')
+            ->orderBy('created_at', 'desc');
+
+        // Filter by category if provided
+        if ($request->has('category_id')) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        // Filter by local authority if provided
+        if ($request->has('local_authority_id')) {
+            $query->where('local_authority_id', $request->local_authority_id);
+        }
+
+        // Search by title if provided
+        if ($request->has('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        return response()->json($query->paginate($perPage));
+    }
+
+    public function latest($count = 3)
+    {
+        $posts = Post::with('category') // Eager load relationships if needed
+            ->where('status', 'published') // Only published posts
+            ->orderBy('created_at', 'desc')
+            ->take($count)
+            ->get();
+
+        return response()->json($posts);
     }
 
     /**

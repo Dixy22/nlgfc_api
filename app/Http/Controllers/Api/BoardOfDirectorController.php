@@ -9,12 +9,6 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class BoardOfDirectorController extends Controller
 {
-    use AuthorizesRequests;
-    public function __construct()
-    {
-        $this->authorizeResource(BoardOfDirector::class, 'boardOfDirector');
-    }
-
     /**
      * Display a listing of the resource.
      */

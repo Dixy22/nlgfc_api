@@ -19,7 +19,7 @@ class LAReportResource extends Resource
 {
     protected static ?string $model = LAReport::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-document-chart-bar';
 
     public static function form(Form $form): Form
     {
@@ -56,14 +56,23 @@ class LAReportResource extends Resource
                         ->disabled(fn() => (bool) $user->local_authority_id)
                         ->hidden(fn() => !$user->is_nlgfc)
                         ->columnSpan(1),
+
+                    // Hidden field for DIO users to automatically set their local_authority_id
+                    Forms\Components\Hidden::make('local_authority_id')
+                        ->default(fn() => $user->local_authority_id)
+                        ->dehydrated()
+                        ->hidden(fn() => $user->is_nlgfc),
+
                     Forms\Components\FileUpload::make('file')
                         ->label('Report File')
+                        ->disk('public')
                         ->acceptedFileTypes(['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
                         ->maxSize(10240) // 10MB
                         ->directory('la-reports')
                         ->downloadable()
                         ->openable()
-                        ->previewable(false),
+                        ->previewable(false)
+                        ->visibility('public'),
                     Forms\Components\Hidden::make('user_id')
                         ->default(Auth::id()),
                 ])->columns(2),
@@ -79,6 +88,7 @@ class LAReportResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->query(LAReport::byAuthority())
             ->columns([
                 //
                 Tables\Columns\TextColumn::make('title')

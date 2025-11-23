@@ -8,6 +8,7 @@ use App\Models\ExecutiveManagement;
 use Filament\Forms;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -37,15 +38,29 @@ class ExecutiveManagementResource extends Resource
                         ->required()
                         ->options([
                             'Executive Director' => 'Executive Director',
+                            'Acting Executive Director' => 'Acting Executive Director',
+                            'Director of Planning & Development' => 'Director of Planning & Development',
+                            'Acting Director of Planning & Development' => 'Acting Director of Planning & Development',
                             'Director of Social & Economic Development Services' => 'Director of Social & Economic Development Services',
+                            'Acting Director of Social & Economic Development Services' => 'Acting Director of Social & Economic Development Services',
                             'Director of Finance & Fiscal Decentralization' => 'Director of Finance & Fiscal Decentralization',
+                            'Acting Director of Finance & Fiscal Decentralization' => 'Acting Director of Finance & Fiscal Decentralization',
                             'Director of Administration & Corporate Services' => 'Director of Administration & Corporate Services',
+                            'Acting Director of Administration & Corporate Services' => 'Acting Director of Administration & Corporate Services',
                         ]),
+                    // Forms\Components\FileUpload::make('image')
+                    //     ->disk('public')
+                    //     ->directory('executive-management')
+                    //     ->image()
+                    //     ->required()
+                    //     ->visibility('public'),
                     Forms\Components\FileUpload::make('image')
                         ->disk('public')
                         ->directory('executive-management')
                         ->image()
-                        ->required(),
+                        ->required()
+                        ->visibility('public'),
+                    // Remove this line: ->storeFileNamesIn('image')
                     Forms\Components\Select::make('sort_order')
                         ->label('Position')
                         ->options(function () {
@@ -78,7 +93,13 @@ class ExecutiveManagementResource extends Resource
                 Tables\Columns\TextColumn::make('position')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\ImageColumn::make('image'),
+                ImageColumn::make('image')
+                    ->circular()
+                    ->height(80)
+                    ->width(80)
+                    ->getStateUsing(function ($record) {
+                        return $record->image ? asset('storage/' . $record->image) : null;
+                    }),
                 Tables\Columns\ToggleColumn::make('status')
                     ->label('Active')
                     ->onColor('success')

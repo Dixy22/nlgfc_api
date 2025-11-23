@@ -8,17 +8,44 @@ use Illuminate\Http\Request;
 
 class VacancyController extends Controller
 {
-    public function __construct()
-    {
-        $this->authorizeResource(Vacancy::class, 'vacancy');
-    }
+    // No authorization required - public API for website consumption
 
     /**
-     * Display a listing of the resource.
+     * Display a listing of the resource with pagination.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(Vacancy::all());
+        $perPage = $request->get('per_page', 15);
+        $query = Vacancy::with(['department', 'user'])
+            ->orderBy('created_at', 'desc');
+
+        // Filter by status if provided
+        if ($request->has('status')) {
+            $query->where('status', $request->status);
+        } else {
+            // Default to active vacancies only
+            $query->where('status', 'active');
+        }
+
+        // Filter by department if provided
+        if ($request->has('department_id')) {
+            $query->where('department_id', $request->department_id);
+        }
+
+        // Filter expired vacancies
+        if ($request->has('include_expired') && !$request->include_expired) {
+            $query->where(function($q) {
+                $q->whereNull('expiry_date')
+                  ->orWhere('expiry_date', '>=', now());
+            });
+        }
+
+        // Search by title if provided
+        if ($request->has('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        return response()->json($query->paginate($perPage));
     }
 
     /**
@@ -26,7 +53,7 @@ class VacancyController extends Controller
      */
     public function show(Vacancy $vacancy)
     {
-        return response()->json($vacancy);
+        return response()->json($vacancy->load(['department', 'user']));
     }
 
     /**

@@ -8,10 +8,7 @@ use Illuminate\Http\Request;
 
 class LocalAuthorityController extends Controller
 {
-    public function __construct()
-    {
-        $this->authorizeResource(LocalAuthority::class, 'localAuthority');
-    }
+    // No authorization required - public API for website consumption
 
     /**
      * Display a listing of the resource.

@@ -35,4 +35,17 @@ class Post extends Model
     {
         return $query->whereNotNull('local_authority_id');
     }
+
+    public function scopeByAuthority($query)
+    {
+        $authorityId = auth()->user()?->local_authority_id;
+
+        // If user has an authority ID, filter by it
+        if ($authorityId) {
+            return $query->where('local_authority_id', $authorityId);
+        }
+
+        // If user is from NLGFC (no authority ID), return all posts
+        return $query;
+    }
 }

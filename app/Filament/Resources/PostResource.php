@@ -81,7 +81,13 @@ class PostResource extends Resource
                 Tables\Columns\TextColumn::make('category.name')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\ImageColumn::make('image'),
+                Tables\Columns\ImageColumn::make('image')
+                    ->circular()
+                    ->height(100)
+                    ->width(100)
+                    ->getStateUsing(function ($record) {
+                        return $record->image ? asset('storage/' . $record->image) : null;
+                    }),
                 Tables\Columns\TextColumn::make('user.name')
                     ->searchable()
                     ->sortable(),

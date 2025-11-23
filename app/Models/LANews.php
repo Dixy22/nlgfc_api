@@ -33,7 +33,13 @@ class LANews extends Model
     // This authority is for the user retrieving the data
     public function scopeByAuthority(Builder $query)
     {
-        $authorityId = Auth::user()->local_authority_id;
+        $user = Auth::user();
+        
+        if (!$user) {
+            return $query;
+        }
+
+        $authorityId = $user->local_authority_id;
 
         // If user has an authority ID, filter by it
         if ($authorityId) {

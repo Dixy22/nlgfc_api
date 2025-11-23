@@ -9,18 +9,33 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ProjectController extends Controller
 {
-    use AuthorizesRequests;
-    public function __construct()
-    {
-        $this->authorizeResource(Project::class, 'project');
-    }
+    // No authorization required - public API for website consumption
 
     /**
-     * Display a listing of the resource.
+     * Display a listing of the resource with pagination.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(Project::all());
+        $perPage = $request->get('per_page', 15);
+        $query = Project::with(['status', 'fundingType', 'page'])
+            ->orderBy('created_at', 'desc');
+
+        // Filter by status if provided
+        if ($request->has('project_status_id')) {
+            $query->where('project_status_id', $request->project_status_id);
+        }
+
+        // Filter by funding type if provided
+        if ($request->has('funding_type_id')) {
+            $query->where('funding_type_id', $request->funding_type_id);
+        }
+
+        // Search by name if provided
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        return response()->json($query->paginate($perPage));
     }
 
     /**
@@ -28,7 +43,7 @@ class ProjectController extends Controller
      */
     public function show(Project $project)
     {
-        return response()->json($project);
+        return response()->json($project->load(['status', 'fundingType', 'page', 'laProjectsStats']));
     }
 
     /**

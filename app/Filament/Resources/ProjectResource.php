@@ -120,8 +120,12 @@ class ProjectResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('logo')
-                    ->label('Logo')
-                    ->size(40),
+                    ->circular()
+                    ->height(80)
+                    ->width(80)
+                    ->getStateUsing(function ($record) {
+                        return $record->logo ? asset('storage/' . $record->logo) : null;
+                    }),
 
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()

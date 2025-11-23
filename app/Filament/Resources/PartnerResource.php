@@ -19,7 +19,7 @@ class PartnerResource extends Resource
 {
     protected static ?string $model = Partner::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-briefcase';
     public static function form(Form $form): Form
     {
         return $form
@@ -50,12 +50,13 @@ class PartnerResource extends Resource
                 //
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('logo')
-                    ->label('Logo URL')
+                Tables\Columns\ImageColumn::make('logo')
+                    ->circular()
+                    ->height(80)
+                    ->width(80)
                     ->getStateUsing(function ($record) {
-                        return Storage::disk('public')->url($record->logo);
+                        return $record->logo ? asset('storage/' . $record->logo) : null;
                     })
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

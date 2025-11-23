@@ -37,7 +37,7 @@ class BoardOfDirectorResource extends Resource
                         ->required()
                         ->options([
                             'Board Chairperson' => 'Board Chairperson',
-                            'Member' => 'Member',
+                            'Board Member' => 'Board Member',
                         ]),
                     Forms\Components\FileUpload::make('image')
                         ->disk('public')
@@ -76,7 +76,13 @@ class BoardOfDirectorResource extends Resource
                 Tables\Columns\TextColumn::make('position')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\ImageColumn::make('image'),
+                Tables\Columns\ImageColumn::make('image')
+                    ->circular()
+                    ->height(80)
+                    ->width(80)
+                    ->getStateUsing(function ($record) {
+                        return $record->image ? asset('storage/' . $record->image) : null;
+                    }),
                 Tables\Columns\ToggleColumn::make('status')
                     ->label('Active')
                     ->onColor('success')

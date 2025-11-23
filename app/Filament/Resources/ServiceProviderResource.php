@@ -51,9 +51,13 @@ class ServiceProviderResource extends Resource
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('logo')
-                    ->label('Logo Path (Debug)')
-                    ->wrap(),
+                Tables\Columns\ImageColumn::make('logo')
+                    ->circular()
+                    ->height(80)
+                    ->width(80)
+                    ->getStateUsing(function ($record) {
+                        return $record->logo ? asset('storage/' . $record->logo) : null;
+                    })
             ])
             ->filters([
                 //

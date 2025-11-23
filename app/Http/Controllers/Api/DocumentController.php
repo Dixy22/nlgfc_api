@@ -8,20 +8,29 @@ use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class DocumentController extends Controller
-
 {
-    use AuthorizesRequests;
-    public function __construct()
-    {
-        $this->authorizeResource(Document::class, 'document');
-    }
+    // No authorization required - public API for website consumption
 
     /**
-     * Display a listing of the resource.
+     * Display a listing of the resource with pagination.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(Document::all());
+        $perPage = $request->get('per_page', 15);
+        $query = Document::with(['DocumentCategory', 'user'])
+            ->orderBy('created_at', 'desc');
+
+        // Filter by category if provided
+        if ($request->has('document_category_id')) {
+            $query->where('document_category_id', $request->document_category_id);
+        }
+
+        // Search by name if provided
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        return response()->json($query->paginate($perPage));
     }
 
     /**
@@ -29,7 +38,7 @@ class DocumentController extends Controller
      */
     public function show(Document $document)
     {
-        return response()->json($document);
+        return response()->json($document->load(['DocumentCategory', 'user']));
     }
 
     /**

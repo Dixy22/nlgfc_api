@@ -10,11 +10,7 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class CategoryController extends Controller
 {
-    use AuthorizesRequests;
-    public function __construct()
-    {
-        $this->authorizeResource(Category::class, 'category');
-    }
+    // No authorization required - public API for website consumption
 
     /**
      * Display a listing of the resource.
