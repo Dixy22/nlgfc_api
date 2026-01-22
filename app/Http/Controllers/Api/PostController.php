@@ -50,9 +50,23 @@ class PostController extends Controller
 
     /**
      * Display the specified resource.
+     * Supports both ID and slug lookups
      */
-    public function show(Post $post)
+    public function show(Request $request, $post)
     {
-        return response()->json($post->load('category'));
+        // Try to find by slug first, then fallback to ID
+        // Both must be published
+        $postModel = Post::where('status', 'published')
+            ->where(function($query) use ($post) {
+                $query->where('slug', $post)
+                      ->orWhere('id', $post);
+            })
+            ->first();
+        
+        if (!$postModel) {
+            abort(404, 'Post not found');
+        }
+            
+        return response()->json($postModel->load(['category', 'localAuthority', 'user']));
     }
 }

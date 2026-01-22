@@ -11,10 +11,21 @@ class BoardOfDirectorController extends Controller
 {
     /**
      * Display a listing of the resource.
+     * Returns only active board members, ordered by sort_order (ascending).
      */
     public function index()
     {
-        return response()->json(BoardOfDirector::all());
+        // Status is stored as string ('active'/'inactive') or boolean (true/false)
+        $boardMembers = BoardOfDirector::where(function($query) {
+                $query->where('status', 'active')
+                      ->orWhere('status', true)
+                      ->orWhere('status', 1);
+            })
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('id', 'asc') // Secondary sort for consistency
+            ->get();
+        
+        return response()->json($boardMembers);
     }
 
     /**
