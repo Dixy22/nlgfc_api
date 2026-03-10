@@ -30,7 +30,7 @@ class LAProjectsStat extends Model
     // This authority is for the user retrieving the data
     public function scopeByAuthority(Builder $query)
     {
-        $authorityId = Auth::user()->local_authority_id;
+        $authorityId = Auth::id() ? Auth::user()?->local_authority_id : null;
 
         // If user has an authority ID, filter by it
         if ($authorityId) {
