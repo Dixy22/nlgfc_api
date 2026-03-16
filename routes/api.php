@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\VideoController;
 use App\Http\Controllers\Api\ProcurementNoticeController;
 use App\Http\Controllers\Api\ServiceProviderController;
 use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\NewsletterController;
 
 /*
 |--------------------------------------------------------------------------
@@ -43,6 +44,9 @@ Route::get('/pages/{slug}', [PageController::class, 'show']);
 
 // Contact Form
 Route::post('/contact/submit', [ContactController::class, 'submit']);
+
+// Newsletter Subscription
+Route::post('/subscribe', [NewsletterController::class, 'subscribe']);
 
 // Categories
 Route::get('/categories', [CategoryController::class, 'index']);
